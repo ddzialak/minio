@@ -339,6 +339,16 @@ func collectAPIStats(api string, f http.HandlerFunc) http.HandlerFunc {
 		f.ServeHTTP(w, r)
 		globalHTTPStats.currentS3Requests.Dec(api)
 
+		// The bucket may have been deleted by this very request (DeleteBucket)
+		// or concurrently; do not re-create its stats after they were dropped.
+		if countBktStat {
+			if _, err := globalBucketMetadataSys.Get(bucket); err != nil {
+				countBktStat = false
+				globalBucketHTTPStats.delete(bucket)
+				globalBucketConnStats.delete(bucket)
+			}
+		}
+
 		tc, _ := r.Context().Value(mcontext.ContextTraceKey).(*mcontext.TraceCtxt)
 		if tc != nil {
 			globalHTTPStats.updateStats(api, tc.ResponseRecorder)

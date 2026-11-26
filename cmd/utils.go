@@ -288,12 +288,22 @@ const (
 	// using 'curl' and presigned URL.
 	globalMaxObjectSize = 5 * humanize.TiByte
 
-	// Minimum Part size for multipart upload is 5MiB
-	globalMinPartSize = 5 * humanize.MiByte
+	// Default minimum Part size for multipart upload is 5MiB
+	defaultMinPartSize = 5 * humanize.MiByte
 
-	// Maximum Part ID for multipart upload is 10000
+	// Default maximum Part ID for multipart upload is 10000
 	// (Acceptable values range from 1 to 10000 inclusive)
-	globalMaxPartID = 10000
+	defaultMaxPartID = 10000
+)
+
+var (
+	// Minimum Part size for multipart upload,
+	// configurable with MINIO_API_MIN_PART_SIZE (e.g. "1KiB").
+	globalMinPartSize int64 = defaultMinPartSize
+
+	// Maximum Part ID for multipart upload,
+	// configurable with MINIO_API_MAX_PART_ID (e.g. "1000000").
+	globalMaxPartID = defaultMaxPartID
 )
 
 // isMaxObjectSize - verify if max object size

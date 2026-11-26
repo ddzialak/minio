@@ -759,6 +759,22 @@ func serverHandleEnvVars() {
 		globalRootDiskThreshold = size
 	}
 
+	if v := env.Get(config.EnvAPIMinPartSize, ""); v != "" {
+		size, err := humanize.ParseBytes(v)
+		if err != nil || size < 1 || size > globalMaxObjectSize {
+			logger.Fatal(fmt.Errorf("invalid value %q: %v", v, err), "Invalid "+config.EnvAPIMinPartSize+" value in environment variable")
+		}
+		globalMinPartSize = int64(size)
+	}
+
+	if v := env.Get(config.EnvAPIMaxPartID, ""); v != "" {
+		maxPartID, err := strconv.Atoi(v)
+		if err != nil || maxPartID < 1 {
+			logger.Fatal(fmt.Errorf("invalid value %q: %v", v, err), "Invalid "+config.EnvAPIMaxPartID+" value in environment variable")
+		}
+		globalMaxPartID = maxPartID
+	}
+
 	domains := env.Get(config.EnvDomain, "")
 	if len(domains) != 0 {
 		for domainName := range strings.SplitSeq(domains, config.ValueSeparator) {

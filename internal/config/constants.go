@@ -66,6 +66,8 @@ const (
 	EnvBrowserRedirectURL         = "MINIO_BROWSER_REDIRECT_URL"
 	EnvRootDriveThresholdSize     = "MINIO_ROOTDRIVE_THRESHOLD_SIZE"
 	EnvRootDiskThresholdSize      = "MINIO_ROOTDISK_THRESHOLD_SIZE" // Deprecated Sep 2023
+	EnvAPIMinPartSize             = "MINIO_API_MIN_PART_SIZE"
+	EnvAPIMaxPartID               = "MINIO_API_MAX_PART_ID"
 	EnvBrowserLoginAnimation      = "MINIO_BROWSER_LOGIN_ANIMATION"
 	EnvBrowserSessionDuration     = "MINIO_BROWSER_SESSION_DURATION" // Deprecated after November 2023
 	EnvMinioStsDuration           = "MINIO_STS_DURATION"

@@ -26,6 +26,7 @@ import (
 	"os"
 	"runtime"
 	"sort"
+	"strings"
 	"sync"
 	"time"
 
@@ -375,9 +376,83 @@ func (er erasureObjects) cleanupDeletedObjects(ctx context.Context) {
 	wg.Wait()
 }
 
+// bucketGoneOnDisks returns true only when at least one online drive
+// positively reports that the bucket does not exist and no drive has it.
+// Any other error is treated as "bucket may exist" to stay on the safe side.
+func (er erasureObjects) bucketGoneOnDisks(ctx context.Context, bucket string) bool {
+	notFound := 0
+	for _, disk := range er.getDisks() {
+		if disk == nil || !disk.IsOnline() {
+			continue
+		}
+		_, err := disk.StatVol(ctx, bucket)
+		switch {
+		case err == nil:
+			return false
+		case errors.Is(err, errVolumeNotFound):
+			notFound++
+		default:
+			return false
+		}
+	}
+	return notFound > 0
+}
+
+// saveBucketScannerCache saves the per-bucket scanner cache, unless the bucket
+// was deleted while it was being scanned - saving it then would resurrect
+// .minio.sys/buckets/<bucket>/ which DeleteBucket has just purged.
+func (er erasureObjects) saveBucketScannerCache(ctx context.Context, cache *dataUsageCache, bucket, name string) error {
+	if er.bucketGoneOnDisks(ctx, bucket) {
+		er.deleteAll(ctx, minioMetaBucket, pathJoin(bucketMetaPrefix, bucket))
+		return nil
+	}
+	return cache.save(ctx, er, name)
+}
+
+// purgeOrphanBucketMeta removes .minio.sys/buckets/<name>/ left behind by
+// buckets that no longer exist.
+func (er erasureObjects) purgeOrphanBucketMeta(ctx context.Context, buckets []BucketInfo) {
+	known := make(map[string]struct{}, len(buckets))
+	for _, b := range buckets {
+		known[b.Name] = struct{}{}
+	}
+	orphans := make(map[string]struct{})
+	for _, disk := range er.getDisks() {
+		if disk == nil || !disk.IsOnline() {
+			continue
+		}
+		entries, err := disk.ListDir(ctx, "", minioMetaBucket, bucketMetaPrefix, -1)
+		if err != nil {
+			continue
+		}
+		for _, entry := range entries {
+			if !strings.HasSuffix(entry, SlashSeparator) {
+				continue // .usage.json, .bloomcycle.bin, ...
+			}
+			name := strings.TrimSuffix(entry, SlashSeparator)
+			if name == "" || strings.HasPrefix(name, ".") {
+				continue // .deleted/, .usage-cache.bin/, ... - never a bucket name
+			}
+			if _, ok := known[name]; !ok {
+				orphans[name] = struct{}{}
+			}
+		}
+	}
+	for name := range orphans {
+		if ctx.Err() != nil {
+			return
+		}
+		if er.bucketGoneOnDisks(ctx, name) {
+			er.deleteAll(ctx, minioMetaBucket, pathJoin(bucketMetaPrefix, name))
+		}
+	}
+}
+
 // nsScanner will start scanning buckets and send updated totals as they are traversed.
 // Updates are sent on a regular basis and the caller *must* consume them.
 func (er erasureObjects) nsScanner(ctx context.Context, buckets []BucketInfo, wantCycle uint32, updates chan<- dataUsageCache, healScanMode madmin.HealScanMode) error {
+	er.purgeOrphanBucketMeta(ctx, buckets)
+
 	if len(buckets) == 0 {
 		return nil
 	}
@@ -531,7 +606,7 @@ func (er erasureObjects) nsScanner(ctx context.Context, buckets []BucketInfo, wa
 				cache, err = disk.NSScanner(ctx, cache, updates, healScanMode, nil)
 				if err != nil {
 					if !cache.Info.LastUpdate.IsZero() && cache.Info.LastUpdate.After(before) {
-						scannerLogIf(ctx, cache.save(ctx, er, cacheName))
+						scannerLogIf(ctx, er.saveBucketScannerCache(ctx, &cache, bucket.Name, cacheName))
 					} else {
 						scannerLogIf(ctx, err)
 					}
@@ -560,7 +635,7 @@ func (er erasureObjects) nsScanner(ctx context.Context, buckets []BucketInfo, wa
 				}
 
 				// Save cache
-				scannerLogIf(ctx, cache.save(ctx, er, cacheName))
+				scannerLogIf(ctx, er.saveBucketScannerCache(ctx, &cache, bucket.Name, cacheName))
 			}
 		}(i)
 	}

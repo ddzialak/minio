@@ -121,6 +121,9 @@ func (bh *bucketHTTPStats) delete(bucket string) {
 	defer bh.Unlock()
 
 	delete(bh.httpStats, bucket)
+	// Drop per-bucket Prometheus series as well, otherwise every bucket ever
+	// used stays in memory forever (heavy bucket churn leaks GBs of heap).
+	bucketHTTPRequestsDuration.DeletePartialMatch(prometheus.Labels{"bucket": bucket})
 }
 
 func (bh *bucketHTTPStats) updateHTTPStats(bucket, api string, w *xhttp.ResponseRecorder) {
