@@ -23,8 +23,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/minio/minio/internal/auth"
-	xhttp "github.com/minio/minio/internal/http"
+	"github.com/ddzialak/minio/internal/auth"
+	xhttp "github.com/ddzialak/minio/internal/http"
 )
 
 // credentialHeader data type represents structured form of Credential

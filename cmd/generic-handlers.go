@@ -29,18 +29,18 @@ import (
 	"time"
 	"unicode"
 
+	"github.com/ddzialak/minio/internal/grid"
 	"github.com/dustin/go-humanize"
 	"github.com/minio/minio-go/v7/pkg/s3utils"
 	"github.com/minio/minio-go/v7/pkg/set"
-	"github.com/minio/minio/internal/grid"
 	xnet "github.com/minio/pkg/v3/net"
 
-	"github.com/minio/minio/internal/amztime"
-	"github.com/minio/minio/internal/config/dns"
-	"github.com/minio/minio/internal/crypto"
-	xhttp "github.com/minio/minio/internal/http"
-	"github.com/minio/minio/internal/logger"
-	"github.com/minio/minio/internal/mcontext"
+	"github.com/ddzialak/minio/internal/amztime"
+	"github.com/ddzialak/minio/internal/config/dns"
+	"github.com/ddzialak/minio/internal/crypto"
+	xhttp "github.com/ddzialak/minio/internal/http"
+	"github.com/ddzialak/minio/internal/logger"
+	"github.com/ddzialak/minio/internal/mcontext"
 )
 
 const (

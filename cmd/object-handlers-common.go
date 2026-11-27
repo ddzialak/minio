@@ -26,11 +26,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/minio/minio/internal/amztime"
-	"github.com/minio/minio/internal/bucket/lifecycle"
-	"github.com/minio/minio/internal/event"
-	"github.com/minio/minio/internal/hash"
-	xhttp "github.com/minio/minio/internal/http"
+	"github.com/ddzialak/minio/internal/amztime"
+	"github.com/ddzialak/minio/internal/bucket/lifecycle"
+	"github.com/ddzialak/minio/internal/event"
+	"github.com/ddzialak/minio/internal/hash"
+	xhttp "github.com/ddzialak/minio/internal/http"
 )
 
 var etagRegex = regexp.MustCompile("\"*?([^\"]*?)\"*?$")

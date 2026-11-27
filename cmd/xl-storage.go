@@ -37,19 +37,19 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/ddzialak/minio/internal/bucket/lifecycle"
+	"github.com/ddzialak/minio/internal/bucket/replication"
+	"github.com/ddzialak/minio/internal/cachevalue"
+	"github.com/ddzialak/minio/internal/config/storageclass"
 	"github.com/dustin/go-humanize"
 	"github.com/google/uuid"
 	jsoniter "github.com/json-iterator/go"
 	"github.com/klauspost/filepathx"
 	"github.com/minio/madmin-go/v3"
-	"github.com/minio/minio/internal/bucket/lifecycle"
-	"github.com/minio/minio/internal/bucket/replication"
-	"github.com/minio/minio/internal/cachevalue"
-	"github.com/minio/minio/internal/config/storageclass"
 
-	"github.com/minio/minio/internal/disk"
-	xioutil "github.com/minio/minio/internal/ioutil"
-	"github.com/minio/minio/internal/logger"
+	"github.com/ddzialak/minio/internal/disk"
+	xioutil "github.com/ddzialak/minio/internal/ioutil"
+	"github.com/ddzialak/minio/internal/logger"
 	"github.com/pkg/xattr"
 )
 

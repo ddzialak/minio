@@ -34,9 +34,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	xhttp "github.com/minio/minio/internal/http"
-	"github.com/minio/minio/internal/logger"
-	"github.com/minio/minio/internal/mcontext"
+	xhttp "github.com/ddzialak/minio/internal/http"
+	"github.com/ddzialak/minio/internal/logger"
+	"github.com/ddzialak/minio/internal/mcontext"
 	xnet "github.com/minio/pkg/v3/net"
 )
 

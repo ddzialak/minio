@@ -32,11 +32,11 @@ import (
 	"strings"
 	"time"
 
+	"github.com/ddzialak/minio/internal/config"
+	"github.com/ddzialak/minio/internal/logger"
+	"github.com/ddzialak/minio/internal/mountinfo"
 	"github.com/dustin/go-humanize"
 	"github.com/minio/minio-go/v7/pkg/set"
-	"github.com/minio/minio/internal/config"
-	"github.com/minio/minio/internal/logger"
-	"github.com/minio/minio/internal/mountinfo"
 	"github.com/minio/pkg/v3/env"
 	xnet "github.com/minio/pkg/v3/net"
 )

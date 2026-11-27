@@ -25,7 +25,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	xioutil "github.com/minio/minio/internal/ioutil"
+	xioutil "github.com/ddzialak/minio/internal/ioutil"
 )
 
 type muxServer struct {

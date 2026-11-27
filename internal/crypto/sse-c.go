@@ -24,8 +24,8 @@ import (
 	"encoding/base64"
 	"net/http"
 
-	xhttp "github.com/minio/minio/internal/http"
-	"github.com/minio/minio/internal/logger"
+	xhttp "github.com/ddzialak/minio/internal/http"
+	"github.com/ddzialak/minio/internal/logger"
 )
 
 type ssec struct{}

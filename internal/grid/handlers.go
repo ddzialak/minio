@@ -24,9 +24,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/minio/minio/internal/bpool"
-	"github.com/minio/minio/internal/hash/sha256"
-	xioutil "github.com/minio/minio/internal/ioutil"
+	"github.com/ddzialak/minio/internal/bpool"
+	"github.com/ddzialak/minio/internal/hash/sha256"
+	xioutil "github.com/ddzialak/minio/internal/ioutil"
 	"github.com/tinylib/msgp/msgp"
 )
 

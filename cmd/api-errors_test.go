@@ -21,8 +21,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/minio/minio/internal/crypto"
-	"github.com/minio/minio/internal/hash"
+	"github.com/ddzialak/minio/internal/crypto"
+	"github.com/ddzialak/minio/internal/hash"
 )
 
 var toAPIErrorTests = []struct {

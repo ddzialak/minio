@@ -29,13 +29,13 @@ import (
 	"time"
 
 	"github.com/cespare/xxhash/v2"
+	"github.com/ddzialak/minio/internal/bpool"
+	"github.com/ddzialak/minio/internal/bucket/lifecycle"
+	"github.com/ddzialak/minio/internal/bucket/replication"
+	"github.com/ddzialak/minio/internal/config/storageclass"
+	xhttp "github.com/ddzialak/minio/internal/http"
 	"github.com/google/uuid"
 	jsoniter "github.com/json-iterator/go"
-	"github.com/minio/minio/internal/bpool"
-	"github.com/minio/minio/internal/bucket/lifecycle"
-	"github.com/minio/minio/internal/bucket/replication"
-	"github.com/minio/minio/internal/config/storageclass"
-	xhttp "github.com/minio/minio/internal/http"
 	"github.com/tinylib/msgp/msgp"
 )
 

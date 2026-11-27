@@ -31,10 +31,10 @@ import (
 	"time"
 
 	"github.com/beevik/ntp"
-	"github.com/minio/minio/internal/amztime"
-	xhttp "github.com/minio/minio/internal/http"
+	"github.com/ddzialak/minio/internal/amztime"
+	xhttp "github.com/ddzialak/minio/internal/http"
 
-	"github.com/minio/minio/internal/logger"
+	"github.com/ddzialak/minio/internal/logger"
 	"github.com/minio/pkg/v3/env"
 )
 

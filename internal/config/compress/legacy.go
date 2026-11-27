@@ -20,7 +20,7 @@ package compress
 import (
 	"strings"
 
-	"github.com/minio/minio/internal/config"
+	"github.com/ddzialak/minio/internal/config"
 )
 
 // Legacy envs.

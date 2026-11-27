@@ -34,16 +34,16 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/ddzialak/minio/internal/bucket/bandwidth"
+	"github.com/ddzialak/minio/internal/event"
+	"github.com/ddzialak/minio/internal/grid"
+	xioutil "github.com/ddzialak/minio/internal/ioutil"
+	"github.com/ddzialak/minio/internal/logger"
+	"github.com/ddzialak/minio/internal/pubsub"
 	"github.com/dustin/go-humanize"
 	"github.com/klauspost/compress/zstd"
 	"github.com/minio/madmin-go/v3"
 	"github.com/minio/madmin-go/v3/logger/log"
-	"github.com/minio/minio/internal/bucket/bandwidth"
-	"github.com/minio/minio/internal/event"
-	"github.com/minio/minio/internal/grid"
-	xioutil "github.com/minio/minio/internal/ioutil"
-	"github.com/minio/minio/internal/logger"
-	"github.com/minio/minio/internal/pubsub"
 	"github.com/minio/mux"
 )
 

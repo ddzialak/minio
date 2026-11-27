@@ -25,8 +25,8 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/minio/minio/internal/logger"
-	"github.com/minio/minio/internal/store"
+	"github.com/ddzialak/minio/internal/logger"
+	"github.com/ddzialak/minio/internal/store"
 	"github.com/minio/pkg/v3/workers"
 )
 
